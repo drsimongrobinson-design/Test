@@ -1,0 +1,27 @@
+(sudo) npm i -g homebridge-yi-camera@latest
+{
+ "bridge": {
+   ...
+ },
+ "accessories": [
+   ...
+ ],
+ "platforms": [
+   {
+     "platform": "YiCamera",
+     "videoProcessor": "ffmpeg",
+     "cameras": [
+       {
+         "name": "Flur",
+         "active": true,
+         "videoConfig": {
+           "source": "-rtsp_transport tcp -re -i rtsp://192.168.178.31/ch0_0.h264",
+           "maxWidth": 1920,
+           "maxHeight": 1080,
+           "maxFPS": 30
+         }
+       }
+     ]
+   }
+ ]
+}
